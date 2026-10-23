@@ -16,7 +16,7 @@ This tool is intended to be used as a proof of concept and feedback and contribu
 
 Before you begin, ensure you have the following installed:
 
-- Node.js (version 14 or later)
+- Node.js (version 22.23.4, see `.nvmrc`)
 - npm (usually comes with Node.js)
 
 ## Run locally
