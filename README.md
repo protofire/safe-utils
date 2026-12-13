@@ -46,17 +46,6 @@ Before you begin, ensure you have the following installed:
 
 4. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-5. Safe API Key usage (Optional)
-   If you have a Safe Transaction Service API key, you can use it to reduce the time between requests and improve reliability. This is optional — the app works without a key.
-
-   Steps:
-
-   - Copy the `.env.example` file to `.env` inside the `app/` directory.
-   - Set `SAFE_API_KEY` using a key obtained by following [Safe’s guide](https://docs.safe.global/core-api/how-to-use-api-keys).
-
-   Notes:
-   - Requests are made from your browser and include the header `Authorization: Bearer <token>`.
-   - Without a key, the app automatically throttles requests to lower the chance of hitting rate limits, but may still encounter 429 responses.
 ## Usage
 
 For quick and easy access, you can use the hosted version of Safe Hash Preview at [https://safeutils.openzeppelin.com/](https://safeutils.openzeppelin.com/). This version is ready to use without any setup required.

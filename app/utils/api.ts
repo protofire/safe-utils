@@ -1,24 +1,12 @@
-import { NETWORKS, SAFE_TX_SERVICE_BASE_URL } from "@/app/constants";
+import { NETWORKS } from "@/app/constants";
 import { TransactionParams } from "@/types/form-types";
-
-function getSafeApiKey(apiUrl: string): string | undefined {
-  // The Safe API key is only valid for (and must only be sent to) Safe's hosted
-  // transaction service. Most networks in this fork use third-party services.
-  if (!apiUrl.startsWith(SAFE_TX_SERVICE_BASE_URL)) return undefined;
-  return process.env.SAFE_API_KEY;
-}
-
-function isRateLimitedService(apiUrl: string): boolean {
-  return apiUrl.startsWith(SAFE_TX_SERVICE_BASE_URL);
-}
 
 // Function to get Safe version
 export async function fetchSafeVersion(apiUrl: string, network: string, address: string): Promise<string> {
   const endpoint = `${apiUrl}/api/v1/safes/${address}/`;
 
   try {
-    const apiKey = getSafeApiKey(apiUrl);
-    const response = await fetch(endpoint, apiKey ? { headers: { Authorization: `Bearer ${apiKey}` } } : undefined);
+    const response = await fetch(endpoint);
     if (!response.ok) {
       throw new Error(`Safe contract not found at address ${address} on network ${network}`);
     }
@@ -48,8 +36,7 @@ export async function fetchTransactionDataFromApi(
 
   const endpoint = `${apiUrl}/api/v2/safes/${address}/multisig-transactions/?nonce=${nonce}`;
   try {
-    const apiKey = getSafeApiKey(apiUrl);
-    const response = await fetch(endpoint, apiKey ? { headers: { Authorization: `Bearer ${apiKey}` } } : undefined);
+    const response = await fetch(endpoint);
     
     if (!response.ok) {
       throw new Error(`API request failed: ${response.statusText}`);
@@ -62,10 +49,6 @@ export async function fetchTransactionDataFromApi(
       throw new Error("No transaction available for this nonce!");
     } else if (count > 1) {
       throw new Error("Multiple transactions with the same nonce value were detected.");
-    }
-    // Wait if no API key provided (avoid Safe API rate limits)
-    if (!apiKey && isRateLimitedService(apiUrl)) {
-      await new Promise(resolve => setTimeout(resolve, 1100));
     }
     const version = await fetchSafeVersion(apiUrl, network, address);
     

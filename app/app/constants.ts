@@ -1,6 +1,3 @@
-// Safe's hosted transaction service (requires SAFE_API_KEY to avoid rate limits).
-export const SAFE_TX_SERVICE_BASE_URL = "https://api.safe.global/tx-service";
-
 export type Network = {
   value: string;
   label: string;
