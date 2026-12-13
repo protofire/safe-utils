@@ -28,6 +28,7 @@ export function useTransactionCalculation(searchParams: ReadonlyURLSearchParams)
     const prefix = safeAddress.split(":")[0];
     return networks.find((n) => n.gnosisPrefix === prefix)?.chainId || "";
   }, [safeAddress, networks]);
+
   const [address] = useState(() => {
     const _address = safeAddress.match(/0x[a-fA-F0-9]{40}/)?.[0];
     if (_address) {
@@ -36,6 +37,7 @@ export function useTransactionCalculation(searchParams: ReadonlyURLSearchParams)
       return "";
     }
   });
+
   const [nonce] = useState(searchParams.get("nonce") || "");
 
   // Initialize form
@@ -181,9 +183,52 @@ export function useTransactionCalculation(searchParams: ReadonlyURLSearchParams)
         txParams.gasToken,
         txParams.refundReceiver,
         txParams.nonce,
-        txParams.version || data.version
+        txParams.version
       );
-  
+
+      let nestedSafe = null;
+      if (data.nestedSafeEnabled && data.nestedSafeAddress && data.nestedSafeNonce) {
+
+        const to = data.address;
+        const value = "0";
+        const approveHashSignature = "0xd4d9bdcd"; //approveHash(bytes32)
+        const dataPayload = `${approveHashSignature}${safeTxHash.slice(2)}`;
+        const operation = "0";
+        const safeTxGas = "0";
+        const baseGas = "0";
+        const gasPrice = "0";
+        const gasToken = "0x0000000000000000000000000000000000000000";
+        const refundReceiver = "0x0000000000000000000000000000000000000000";
+        
+        const nestedSafeVersion = data.nestedSafeVersion || txParams.version;
+
+        const nestedSafeResult = await calculateHashes(
+          data.chainId.toString(),
+          data.nestedSafeAddress,
+          to,
+          value,
+          dataPayload,
+          operation,
+          safeTxGas,
+          baseGas,
+          gasPrice,
+          gasToken,
+          refundReceiver,
+          data.nestedSafeNonce.toString(),
+          nestedSafeVersion
+        );
+
+        nestedSafe = {
+          safeTxHash: nestedSafeResult.safeTxHash,
+          domainHash: nestedSafeResult.domainHash,
+          messageHash: nestedSafeResult.messageHash,
+          encodedMessage: nestedSafeResult.encodedMessage,
+          nestedSafeAddress: data.nestedSafeAddress,
+          nestedSafeNonce: data.nestedSafeNonce,
+          nestedSafeVersion: nestedSafeVersion
+        };
+      }
+
       setResult({
         network: {
           name: networks.find(n => n.value === data.network)?.label || data.network,
@@ -192,6 +237,8 @@ export function useTransactionCalculation(searchParams: ReadonlyURLSearchParams)
         transaction: {
           multisig_address: data.address,
           to: txParams.to,
+          nonce: txParams.nonce,
+          version: txParams.version,
           value: txParams.value,
           data: txParams.data,
           encoded_message: encodedMessage,
@@ -209,8 +256,10 @@ export function useTransactionCalculation(searchParams: ReadonlyURLSearchParams)
           domain_hash: domainHash,
           message_hash: messageHash,
           safe_transaction_hash: safeTxHash,
-        }
+        },
+        nestedSafe: nestedSafe
       });
+
     } catch (error: any) {
       console.error("Error:", error);
       
