@@ -1,5 +1,25 @@
-import { API_URLS } from "@/lib/utils";
+import { NETWORKS } from "@/app/constants";
 import { TransactionParams } from "@/types/form-types";
+
+// Function to get Safe version
+export async function fetchSafeVersion(apiUrl: string, network: string, address: string): Promise<string> {
+  const endpoint = `${apiUrl}/api/v1/safes/${address}/`;
+
+  try {
+    const response = await fetch(endpoint);
+    if (!response.ok) {
+      throw new Error(`Safe contract not found at address ${address} on network ${network}`);
+    }
+    
+    const data = await response.json();
+    // Get version and remove any suffix after '+'
+    const version = (data.version || "0.0.0").split('+')[0];
+    return version;
+  } catch (error) {
+    console.error("Error fetching Safe version:", error);
+    throw error;
+  }
+}
 
 export async function fetchTransactionDataFromApi(
   network: string,
@@ -9,11 +29,12 @@ export async function fetchTransactionDataFromApi(
 ): Promise<TransactionParams> {
   const apiUrl =
     transactionService ||
-    API_URLS[network] ||
-    `https://safe-transaction-${network === "ethereum" ? "mainnet" : network}.safe.global`;
+    NETWORKS.find((n) => n.value === network)?.transactionService;
+  if (!apiUrl) {
+    throw new Error(`Transaction service URL not found for network ${network}`);
+  }
 
-  const endpoint = `${apiUrl}/api/v1/safes/${address}/multisig-transactions/?nonce=${nonce}`;
-  
+  const endpoint = `${apiUrl}/api/v2/safes/${address}/multisig-transactions/?nonce=${nonce}`;
   try {
     const response = await fetch(endpoint);
     
@@ -29,6 +50,7 @@ export async function fetchTransactionDataFromApi(
     } else if (count > 1) {
       throw new Error("Multiple transactions with the same nonce value were detected.");
     }
+    const version = await fetchSafeVersion(apiUrl, network, address);
     
     const idx = 0;
     return {
@@ -43,7 +65,7 @@ export async function fetchTransactionDataFromApi(
       refundReceiver: data.results[idx].refundReceiver || "0x0000000000000000000000000000000000000000",
       nonce: data.results[idx].nonce || "0",
       dataDecoded: data.results[idx].dataDecoded || null,
-      version: data.results[idx].version || "1.3.0"
+      version: version
     };
   } catch (error: any) {
     throw new Error(`API Error: ${error.message}`);
