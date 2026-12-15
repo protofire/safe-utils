@@ -557,7 +557,7 @@ const Navbar: React.FC = () => {
                         className="dark:invert"
                       />
                     </a>
-                  </Button> */}
+                  </Button>
                   <Button variant="ghost" size="icon" className="h-8 w-8" asChild>
                     <a
                       href="https://x.com/OpenZeppelin"
@@ -573,7 +573,7 @@ const Navbar: React.FC = () => {
                         className="dark:invert"
                       />
                     </a>
-                  </Button>
+                  </Button> */}
                   <ModeToggle />
                 </div>
               </nav>
