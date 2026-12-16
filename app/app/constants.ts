@@ -162,6 +162,7 @@ export const NETWORKS: Network[] = [
       chainId: 1923,
       gnosisPrefix: "swell-l2",
       logo: "networks/swell.ico",
+      transactionService: "https://trx-swell.safe.protofire.io",
     },
     {
       value: "swell-testnet",
@@ -169,6 +170,7 @@ export const NETWORKS: Network[] = [
       chainId: 1924,
       gnosisPrefix: "swell-l2-testnet",
       logo: "networks/swell-testnet.ico",
+      transactionService: "https://trx-swell-testnet.safe.protofire.io",
       testnet: true,
     },
     {
@@ -177,6 +179,7 @@ export const NETWORKS: Network[] = [
       chainId: 48900,
       gnosisPrefix: "zircuit-mainnet",
       logo: "networks/zircuit.ico",
+      transactionService: "https://transaction.safe.zircuit.com",
     },
     {
       value: "zircuit-testnet",
@@ -184,6 +187,7 @@ export const NETWORKS: Network[] = [
       chainId: 48899,
       gnosisPrefix: "zircuit-testnet",
       logo: "networks/zircuit.ico",
+      transactionService: "https://transaction-testnet.safe.zircuit.com",
       testnet: true,
     },
     {
@@ -192,6 +196,7 @@ export const NETWORKS: Network[] = [
       chainId: 1666600000,
       gnosisPrefix: "hmy",
       logo: "networks/harmony.ico",
+      transactionService: "https://transaction.multisig.harmony.one",
     },
     {
       value: "harmony-testnet",
@@ -199,6 +204,7 @@ export const NETWORKS: Network[] = [
       chainId: 1666700000,
       gnosisPrefix: "hmyt",
       logo: "networks/harmony.ico",
+      transactionService: "https://transaction-testnet.multisig.harmony.one",
       testnet: true,
     },
     {
@@ -207,6 +213,7 @@ export const NETWORKS: Network[] = [
       chainId: 2288,
       gnosisPrefix: "moca",
       logo: "networks/moca.ico",
+      transactionService: "https://transaction-mocachain.safe.protofire.io",
     },
     {
       value: "moca-testnet",
@@ -214,6 +221,7 @@ export const NETWORKS: Network[] = [
       chainId: 222888,
       gnosisPrefix: "mocat",
       logo: "networks/moca.ico",
+      transactionService: "https://transaction-mocachain-testnet.safe.protofire.io",
       testnet: true,
     },
     {
@@ -222,6 +230,7 @@ export const NETWORKS: Network[] = [
       chainId: 9745,
       gnosisPrefix: "plasma",
       logo: "networks/plasma.ico",
+      transactionService: "https://transaction-plasma.safe.protofire.io",
     },
     {
       value: "plasma-testnet",
@@ -229,6 +238,7 @@ export const NETWORKS: Network[] = [
       chainId: 9746,
       gnosisPrefix: "plasma-testnet",
       logo: "networks/plasma.ico",
+      transactionService: "https://transaction-plasma-testnet.safe.protofire.io",
       testnet: true,
     },
     {
@@ -237,6 +247,7 @@ export const NETWORKS: Network[] = [
       chainId: 81457,
       gnosisPrefix: "blastmainnet",
       logo: "networks/blast.ico",
+      transactionService: "https://transaction-blast.safe.protofire.io",
     },
     {
       value: "blast-sepolia",
@@ -244,6 +255,7 @@ export const NETWORKS: Network[] = [
       chainId: 168587773,
       gnosisPrefix: "blastsepolia",
       logo: "networks/blast-sepolia.ico",
+      transactionService: "https://transaction-blast-testnet.safe.protofire.io",
       testnet: true,
     },
     {
@@ -252,6 +264,7 @@ export const NETWORKS: Network[] = [
       chainId: 1111,
       gnosisPrefix: "wemix",
       logo: "networks/wemix.ico",
+      transactionService: "https://transaction-wemix.safe.protofire.io",
     },
     {
       value: "wemix-testnet",
@@ -259,6 +272,7 @@ export const NETWORKS: Network[] = [
       chainId: 1112,
       gnosisPrefix: "twemix",
       logo: "networks/wemix.ico",
+      transactionService: "https://transaction-wemix-testnet.safe.protofire.io",
       testnet: true,
     },
     {
@@ -267,6 +281,7 @@ export const NETWORKS: Network[] = [
       chainId: 5888,
       gnosisPrefix: "mantrachain",
       logo: "networks/mantra.ico",
+      transactionService: "https://transaction-mantra.safe.protofire.io",
     },
     {
       value: "mantrachain-dukong",
@@ -274,6 +289,7 @@ export const NETWORKS: Network[] = [
       chainId: 5887,
       gnosisPrefix: "dukong",
       logo: "networks/mantra-dukong.ico",
+      transactionService: "https://transaction-mantra-testnet.safe.protofire.io",
       testnet: true,
     },
     {
@@ -282,6 +298,7 @@ export const NETWORKS: Network[] = [
       chainId: 8150,
       gnosisPrefix: "alpen",
       logo: "networks/alpen.ico",
+      transactionService: "https://transaction-alpen-testnet.safe.protofire.io",
       testnet: true,
     },
     {
@@ -290,6 +307,7 @@ export const NETWORKS: Network[] = [
       chainId: 10904,
       gnosisPrefix: "ault-testnet",
       logo: "networks/ault.ico",
+      transactionService: "https://transaction-ault-testnet.safe.protofire.io",
       testnet: true,
     },
     {
@@ -298,6 +316,7 @@ export const NETWORKS: Network[] = [
       chainId: 6281971,
       gnosisPrefix: "dogeos-chykyu",
       logo: "networks/dogeos.ico",
+      transactionService: "https://transaction-dogeos-testnet.safe.protofire.io",
       testnet: true,
     },
     {
@@ -306,6 +325,7 @@ export const NETWORKS: Network[] = [
       chainId: 560048,
       gnosisPrefix: "hoe",
       logo: "networks/hoodi.ico",
+      transactionService: "https://transaction-ethereum-hoodi.safe.protofire.io",
       testnet: true,
     },
     {
@@ -314,6 +334,7 @@ export const NETWORKS: Network[] = [
       chainId: 42431,
       gnosisPrefix: "tempo-moderato",
       logo: "networks/tempo.ico",
+      transactionService: "https://transaction-tempo-testnet.safe.protofire.io",
       testnet: true,
     },
     {
@@ -321,7 +342,8 @@ export const NETWORKS: Network[] = [
       label: "Berachain",
       chainId: 80094,
       gnosisPrefix: "berachain",
-      logo: "networks/berachain.ico"
+      logo: "networks/berachain.ico",
+      transactionService: "https://transaction.safe.berachain.com",
     },
     {
       value: "berachain-bepolia",
@@ -329,6 +351,21 @@ export const NETWORKS: Network[] = [
       chainId: 80069,
       gnosisPrefix: "berachain-bepolia",
       logo: "networks/berachain.ico",
+      transactionService: "https://transaction-bepolia.safe.berachain.com",
       testnet: true
     },
   ];
+
+export const SAFE_VERSIONS = [
+  "0.0.1",
+  "0.1.0",
+  "1.0.0",
+  "1.1.0",
+  "1.1.1",
+  "1.2.0",
+  "1.3.0",
+  "1.4.1",
+  "1.5.0",
+];
+
+export const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";

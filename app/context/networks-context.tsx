@@ -9,7 +9,7 @@ type ChainConfig = {
   chainId: string;
   chainName: string;
   shortName: string;
-  chainLogoUri: string;
+  chainLogoUri: string | null;
   isTestnet: boolean;
   transactionService: string;
   features: string[];
@@ -63,7 +63,7 @@ export function NetworksProvider({ children }: { children: ReactNode }) {
             label: c.chainName,
             chainId: parseInt(c.chainId, 10),
             gnosisPrefix: c.shortName,
-            logo: c.chainLogoUri,
+            logo: c.chainLogoUri ?? "",
             testnet: c.isTestnet,
             transactionService: c.transactionService,
           }));

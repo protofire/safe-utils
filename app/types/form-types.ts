@@ -14,6 +14,10 @@ export interface FormData {
     refundReceiver: string;
     nonce: string;
     version: string;
+    nestedSafeEnabled?: boolean;
+    nestedSafeAddress?: string;
+    nestedSafeNonce?: number;
+    nestedSafeVersion?: string;
 }
   
 export interface CalculationResult {
@@ -24,6 +28,8 @@ export interface CalculationResult {
     transaction?: {
       multisig_address: string;
       to: string;
+      nonce: string;
+      version: string;
       value: string;
       data: string;
       encoded_message: string;
@@ -47,6 +53,15 @@ export interface CalculationResult {
       safe_transaction_hash: string;
     };
     error?: string;
+    nestedSafe?: {
+      safeTxHash: string;
+      domainHash: string;
+      messageHash: string;
+      encodedMessage: string;
+      nestedSafeAddress: string;
+      nestedSafeNonce: number;
+      nestedSafeVersion: string;
+    } | null;
 }
   
 export interface TransactionParams {
